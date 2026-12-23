@@ -1,0 +1,10 @@
+{
+  "id": "astra-sky-claude",
+  "name": "Astra Sky",
+  "version": "9.0.0",
+  "minAppVersion": "1.7.2",
+  "description": "Explore notes as stars on a 3D planet, follow connections through it, and record a tour of your vault.",
+  "author": "aduritespirit",
+  "isDesktopOnly": true,
+  "authorUrl": "https://github.com/aduritespirit"
+}

@@ -1,0 +1,60 @@
+.astra-sky.view-content {
+  position: relative; padding: 0; overflow: hidden; background: #090706; color: #fff; outline: none;
+  container-type: size; user-select: none; --astra-dim: rgb(255 240 226 / 64%);
+  font-family: Inter, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+}
+.astra-sky > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.astra-sky > canvas.can-click { cursor: pointer; }
+.astra-sky > canvas.is-held { cursor: grabbing; }
+.astra-head, .astra-hint, .astra-tags, .astra-tip { position: absolute; pointer-events: none; }
+
+.astra-head { top: 22px; left: 0; right: 0; padding: 0 170px; text-align: center; font-weight: 600; line-height: 1.2; opacity: 0; transition: opacity .35s ease; }
+.astra-sky.in-star .astra-head { opacity: 1; }
+.astra-name { font-size: 22px; letter-spacing: -0.015em; text-wrap: balance; }
+.astra-sub { font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--astra-dim); }
+
+.astra-hint { left: 16px; bottom: 12px; font-size: 12px; color: rgb(255 240 226 / 74%); text-shadow: 0 0 3px #070504, 0 0 8px #070504, 0 0 2px #070504; animation: astra-bye .8s ease 6s forwards; }
+@keyframes astra-bye { to { opacity: 0; } }
+.astra-tags { inset: 0; }
+.astra-tags > div { position: absolute; top: 0; left: 0; white-space: nowrap; font-size: 12px; line-height: 17px; color: rgb(255 244 233 / 84%); text-shadow: 0 0 3px #070504, 0 0 8px #070504, 0 0 2px #070504; }
+.astra-tags > .is-link { color: #fff; font-weight: 500; }
+.in-big > .astra-tags > div { background: rgb(9 7 6 / 80%); border-radius: 4px; }
+.astra-tip { top: 0; left: 0; max-width: 320px; padding: 8px 11px; border-radius: 6px; background: rgb(14 10 8 / 88%); font-size: 14px; font-weight: 600; line-height: 1.3; opacity: 0; transition: opacity .12s; }
+.astra-tip.is-on { opacity: 1; }
+
+.astra-bar { position: absolute; top: 12px; right: 12px; display: flex; gap: 2px; }
+.astra-bar button.clickable-icon { color: rgb(255 240 226 / 72%); background: transparent; box-shadow: none; }
+.astra-bar button.clickable-icon:hover { color: #fff; background: rgb(255 255 255 / 12%); }
+.astra-sky:not(.in-star, .in-big) .astra-bar button:first-child { display: none; }
+.astra-panel { position: absolute; top: 52px; right: 14px; width: 268px; max-height: calc(100% - 70px); overflow: auto; padding: 12px 14px; border-radius: 8px; background: rgb(14 10 8 / 94%); font-size: 13px; }
+.astra-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
+.astra-row input[type="range"] { width: 124px; }
+.astra-swatches { display: flex; gap: 8px; }
+.astra-swatches button { width: 22px; height: 22px; padding: 0; border-radius: 50%; box-shadow: none; cursor: pointer; }
+.astra-swatches button[aria-pressed="true"] { outline: 2px solid #fff; outline-offset: 2px; }
+.astra-panel .astra-reset { margin-top: 8px; color: #fff; background: rgb(255 255 255 / 10%); box-shadow: none; }
+.astra-error { padding: 40px; font-size: 15px; }
+
+.astra-sky.is-clean .astra-hint, .astra-sky.is-clean .astra-bar, .astra-sky.is-clean .astra-panel, .astra-sky.is-clean .astra-tags, .astra-sky.is-clean .astra-tip { display: none; }
+@media (prefers-reduced-motion: reduce) { .astra-head { transition: none; } }
+
+
+.astra-sky .astra-hint,.astra-sky.is-touring>:not(canvas),.astra-sky.is-clean .astra-cross,.astra-sky.is-clean .astra-links,.astra-sky.is-clean .astra-destination{display:none!important}
+.astra-sky.is-touring canvas{cursor:none}
+.astra-sky .astra-cross,.astra-sky .astra-links{position:absolute;color:#ffefdf;background:rgba(19,13,10,.95);border:1px solid #ffac7040;box-shadow:0 12px 42px #0007;border-radius:14px}
+.astra-sky .astra-cross{bottom:5%;left:50%;transform:translateX(-50%);height:auto;padding:9px 18px;cursor:pointer}
+.astra-sky .astra-links{left:14px;top:56px;max-height:calc(100% - 86px);width:min(332px,43%);display:flex;flex-direction:column;padding:16px;gap:9px;overflow:auto}
+.astra-links .astra-cap{font-size:10px;letter-spacing:.14em;font-weight:700;color:#ffac74;padding-right:20px}
+.astra-links .astra-title{font-size:15px;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex-shrink:0}
+.astra-links .astra-route{padding:10px 0;border-block:1px solid #ffffff1a;display:grid;gap:6px}
+.astra-links .astra-actions{display:flex;gap:6px;flex-wrap:wrap}
+.astra-sky .astra-links button,.astra-sky .astra-links input{font:inherit;font-size:12px;height:auto;color:#fff5ec;background:#fff1e610;padding:7px 9px;border:0;box-shadow:none;border-radius:7px;cursor:pointer;white-space:normal;text-align:left}
+.astra-sky .astra-links button:hover,.astra-sky .astra-links .is-current{background:#ff914532;color:#ffc888}
+.astra-sky .astra-links input{width:100%;background:#0006;border:1px solid #ef99694a;cursor:text}
+.astra-sky .astra-results{overflow:auto;min-height:84px}
+.astra-sky .astra-results button{width:100%;display:block;background:none;line-height:1.42;overflow-wrap:anywhere}
+.astra-sky .astra-links .astra-close{position:absolute;top:8px;right:9px;font-size:19px;padding:0 8px}
+.astra-destination{pointer-events:none;position:absolute;top:0;left:0;border:1.5px solid #fff5d9;box-shadow:0 0 12px #ff7030,inset 0 0 5px #ff7030;border-radius:100%}
+
+
+.astra-sky.is-recording>:not(canvas){display:none!important}.astra-sky.is-recording canvas{pointer-events:none;cursor:none}.astra-sky.is-recording{cursor:none}
